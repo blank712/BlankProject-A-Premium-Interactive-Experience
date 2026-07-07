@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Shyam — A Legendary Night</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Global effect layers -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-balloons" id="ambient-balloons" aria-hidden="true"></div>
+
+  <!-- Background music -->
+  <audio id="bg-music" loop autoplay preload="auto">
+    <source src="./bg-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating controls -->
+  <div class="controls">
+    <button id="music-toggle" class="ctrl-btn" title="Play / Pause music" aria-label="Toggle music">
+      <span class="ic-play">▶</span><span class="ic-pause">❚❚</span>
+    </button>
+    <button id="palette-toggle" class="ctrl-btn" title="Switch palette" aria-label="Switch palette">🌙</button>
+    <button id="fx-toggle" class="ctrl-btn" title="Toggle effects" aria-label="Toggle effects">✨</button>
+  </div>
+
+  <!-- Stage minimap -->
+  <nav class="minimap" aria-label="Section navigation">
+    <a href="#hero" data-stage="hero" class="mm active" title="Opening"></a>
+    <a href="#journey" data-stage="journey" title="Journey"></a>
+    <a href="#progress" data-stage="progress" title="Life Progress"></a>
+    <a href="#gift" data-stage="gift" title="Gift"></a>
+    <a href="#wishes" data-stage="wishes" title="Wishes"></a>
+    <a href="#ceremony" data-stage="ceremony" title="Ceremony"></a>
+    <a href="#legend" data-stage="legend" title="Legend"></a>
+    <a href="#finale" data-stage="finale" title="Finale"></a>
+  </nav>
+
+  <!-- 1. HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <div class="hero-bg-image"></div>
+      <div class="hero-stars"></div>
+      <div class="hero-glow hero-glow--left"></div>
+      <div class="hero-glow hero-glow--right"></div>
+      <div class="hero-glow hero-glow--center"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">✦ A Night to Remember ✦</p>
+      <h1 class="hero-title reveal">Happy Birthday, Shyam! 🎉</h1>
+      <p class="hero-subtitle reveal">A cinematic surprise unfolds as you scroll…</p>
+      <button class="hero-cta reveal" id="hero-begin">Begin the Experience</button>
+      <div class="scroll-indicator reveal">
+        <span>Scroll Down</span><span class="arrow">↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. JOURNEY (scroll-driven) -->
+  <section id="journey" class="journey">
+    <div class="journey-sticky">
+      <div class="journey-scene">
+        <div class="journey-bg"></div>
+        <div class="journey-stars"></div>
+        <div class="journey-orbs" id="journey-orbs"></div>
+        <div class="journey-text">
+          <p class="journey-line" id="journey-line">Someone has a special surprise for you…</p>
+          <p class="journey-sub" id="journey-sub">Keep scrolling — something magical is on its way.</p>
+        </div>
+        <div class="journey-path">
+          <div class="journey-path__line" id="journey-path-line"></div>
+          <div class="journey-path__spark" id="journey-spark"></div>
+        </div>
+      </div>
+    </div>
+    <div class="journey-track" id="journey-track"></div>
+  </section>
+
+  <!-- 3. LIFE PROGRESS + REASONS DECK -->
+  <section id="progress" class="section section--progress">
+    <div class="section-inner">
+      <header class="section-header reveal">
+        <span class="section-label">Level Up</span>
+        <h2 class="section-title">Life Progress System</h2>
+        <p class="section-desc">Every year is an achievement — here's your stat sheet.</p>
+      </header>
+      <div class="progress-card reveal">
+        <div class="progress-header">
+          <h3 class="progress-level" id="progress-level">LEVEL 0</h3>
+          <div class="progress-age" id="progress-age">AGE: 0</div>
+        </div>
+        <div class="progress-stats">
+          <div class="stat-block">
+            <div class="stat-label">YEARS COMPLETED</div>
+            <div class="stat-value" id="progress-years">0</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-label">EXPERIENCE POINTS</div>
+            <div class="stat-value" id="progress-xp">0 XP</div>
+          </div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-label">
+            <span>LIFE PROGRESS</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="reasons-deck">
+          <div class="reasons-header">REASONS WHY YOU ARE THE BEST ✨</div>
+          <div class="reasons-card" id="reasons-card" tabindex="0" role="button" aria-label="Tap to reveal a reason">
+            <div class="reasons-card-inner">
+              <div class="reasons-card-front"><span>Tap to reveal reason #<span id="reason-num">1</span></span></div>
+              <div class="reasons-card-back"><span id="reasons-text">You make everything brighter just by being you.</span></div>
+            </div>
+          </div>
+          <p class="reasons-hint">Tap the card · <span id="reasons-count">0</span> revealed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GIFT REVEAL -->
+  <section id="gift" class="section section--gift">
+    <div class="gift-scene">
+      <div class="gift-stage">
+        <div class="gift-box" id="gift-box" role="button" tabindex="0" aria-label="Open gift">
+          <div class="gift-box__glow"></div>
+          <div class="gift-box__sparkles" id="gift-sparkles"></div>
+          <div class="gift-box__ribbon gift-box__ribbon--v"></div>
+          <div class="gift-box__ribbon gift-box__ribbon--h"></div>
+          <div class="gift-box__bow">
+            <div class="bow-loop bow-loop--l"></div>
+            <div class="bow-loop bow-loop--r"></div>
+            <div class="bow-knot"></div>
+          </div>
+          <div class="gift-box__body"></div>
+          <div class="gift-box__lid" id="gift-lid"></div>
+          <div class="gift-box__inner-light" id="gift-inner-light"></div>
+          <div class="gift-card" id="gift-card">
+            <div class="gift-card__inner">
+              <p class="gift-card__heading">❤️ Happy Birthday Shyam ❤️</p>
+              <p class="gift-card__emphasis">I Love You Bro.</p>
+              <p class="gift-card__quote">A birthday isn't just another day — it's a reminder of how far you've come. Celebrate yourself, even if it's simple.</p>
+              <p class="gift-card__author">— Reeman</p>
+              <p>Thank you for being an amazing friend.</p>
+              <p>May this year bring you happiness, good health,</p>
+              <p>success, and unforgettable memories.</p>
+              <p>Keep smiling. Keep dreaming.</p>
+              <p class="gift-card__closing">The best is yet to come.</p>
+            </div>
+          </div>
+        </div>
+        <p class="gift-hint" id="gift-hint">Tap the gift to open</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WISHES FROM THE UNIVERSE -->
+  <section id="wishes" class="section section--wishes">
+    <div class="section-inner">
+      <header class="section-header reveal">
+        <span class="section-label">From the Cosmos</span>
+        <h2 class="section-title">Wishes from the Universe</h2>
+        <p class="section-desc">Messages arriving across the stars — cast your own into the well.</p>
+      </header>
+      <div class="wishes-container" id="wishes-container"></div>
+      <div class="wishing-well reveal">
+        <input type="text" id="wish-input" placeholder="Type your wish to the universe…" maxlength="120" />
+        <button id="wish-submit" class="wish-submit">CAST WISH</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CEREMONY — Blow the candle -->
+  <section id="ceremony" class="section section--ceremony">
+    <div class="section-inner ceremony-inner">
+      <div class="ceremony-counter reveal">
+        <span id="ceremony-days">0</span> DAYS COMPLETED
+      </div>
+      <div class="ceremony-ring reveal">
+        <div class="interactive-candle" id="ceremony-candle" role="button" tabindex="0" aria-label="Blow the candle">
+          <div class="candle-flame" id="candle-flame"></div>
+          <div class="candle-wick"></div>
+          <div class="candle-wax"></div>
+        </div>
+      </div>
+      <div class="ceremony-text reveal" id="ceremony-text">Tap the flame to blow it out</div>
+    </div>
+  </section>
+
+  <!-- 7. LEGEND STATUS -->
+  <section id="legend" class="section section--legend">
+    <div class="section-inner">
+      <header class="section-header reveal">
+        <span class="section-label">Achievement</span>
+        <h2 class="section-title">⭐ Legend Status Unlocked ⭐</h2>
+      </header>
+      <div class="legend-certificate reveal" id="legend-certificate">
+        <div class="certificate-border">
+          <div class="certificate-content">
+            <div class="certificate-title">ACHIEVEMENT UNLOCKED</div>
+            <div class="certificate-name" id="legend-name">SHYAM</div>
+            <div class="detail-row"><span class="detail-label">AGE MILESTONE:</span><span class="detail-value" id="legend-age">— YEARS</span></div>
+            <div class="detail-row"><span class="detail-label">DATE CELEBRATED:</span><span class="detail-value" id="legend-date">TODAY</span></div>
+            <div class="certificate-footer">LEVEL UP ACHIEVED</div>
+          </div>
+        </div>
+      </div>
+      <div class="legend-actions reveal">
+        <button class="cta-btn" id="export-btn">💾 Download Certificate</button>
+        <button class="cta-btn cta-btn--ghost" id="share-btn">🔗 Share Wish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FINALE -->
+  <section id="finale" class="section section--finale">
+    <div class="finale-stars"></div>
+    <div class="finale-balloons" id="finale-balloons"></div>
+    <div class="finale-content reveal">
+      <p class="final-text final-text-1">Some people grow older.</p>
+      <p class="final-text final-text-2">Legends level up.</p>
+      <h2 class="finale-title">HAPPY BIRTHDAY, SHYAM</h2>
+      <p class="finale-subtitle">See you next year, legend.</p>
+      <button class="cta-btn" id="celebrate-again">🎉 Celebrate Again</button>
+    </div>
+  </section>
+
+  <footer class="footer">Crafted with love · For Shyam · ✦</footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
