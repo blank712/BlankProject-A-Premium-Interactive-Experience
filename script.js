@@ -73,34 +73,41 @@ const music = $('#bg-music');
 const musicBtn = $('#music-toggle');
 if (music) music.volume = 0.4;
 
+let musicUnmuted = false;
+
 function setPlayingUI(playing) {
   if (playing) musicBtn.classList.add('is-playing');
   else musicBtn.classList.remove('is-playing');
 }
-async function tryPlayMusic() {
-  try { await music.play(); setPlayingUI(true); return true; }
-  catch (e) { setPlayingUI(false); return false; }
-}
-// Try to autoplay immediately
-tryPlayMusic();
-// If blocked, start on the first user interaction anywhere
-const kickstart = async () => {
-  if (music.paused) {
-    const ok = await tryPlayMusic();
-    if (ok) removeKick();
-  } else removeKick();
+
+// Auto-play muted music and unmute on first interaction
+music.play().catch(() => {});
+setPlayingUI(true);
+
+const unmuteMusic = () => {
+  if (!musicUnmuted) {
+    music.muted = false;
+    musicUnmuted = true;
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev =>
+      window.removeEventListener(ev, unmuteMusic, true));
+  }
 };
-const removeKick = () => {
-  ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev =>
-    window.removeEventListener(ev, kickstart, true));
-};
+
 ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev =>
-  window.addEventListener(ev, kickstart, { capture: true, passive: true }));
+  window.addEventListener(ev, unmuteMusic, { capture: true, passive: true }));
 
 musicBtn.addEventListener('click', async () => {
-  if (music.paused) { await tryPlayMusic(); }
-  else { music.pause(); setPlayingUI(false); }
+  if (music.paused) {
+    music.play().catch(() => {});
+    if (music.muted) {
+      music.muted = false;
+      musicUnmuted = true;
+    }
+  } else {
+    music.pause();
+  }
 });
+
 music.addEventListener('play', () => setPlayingUI(true));
 music.addEventListener('pause', () => setPlayingUI(false));
 
